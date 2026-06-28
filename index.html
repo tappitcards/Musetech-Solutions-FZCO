@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Musetech Solutions — Technology · Wellness · Digital Identity</title>
+<meta name="description" content="Musetech Solutions: Blending Technology, Wellness, and Digital Identity. Three brands, one vision — Creative Muse Marketing, Auralis Crystals, and Tappit.">
+<link rel="preload" href="assets/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cormorant-300.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Self-hosted faces — latin subset, font-display:swap, no render-blocking external font CSS */
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300;font-display:swap;src:url("assets/fonts/cormorant-300.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:300;font-display:swap;src:url("assets/fonts/cormorant-300i.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/cormorant-400.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url("assets/fonts/cormorant-500.woff2") format("woff2")}
+@font-face{font-family:"Satoshi";font-style:normal;font-weight:300;font-display:swap;src:url("assets/fonts/satoshi-300.woff2") format("woff2")}
+@font-face{font-family:"Satoshi";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/satoshi-400.woff2") format("woff2")}
+@font-face{font-family:"Satoshi";font-style:normal;font-weight:500;font-display:swap;src:url("assets/fonts/satoshi-500.woff2") format("woff2")}
+@font-face{font-family:"Satoshi";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/satoshi-700.woff2") format("woff2")}
+@font-face{font-family:"Satoshi";font-style:normal;font-weight:900;font-display:swap;src:url("assets/fonts/satoshi-900.woff2") format("woff2")}
+</style>
+<style>/* ============================================================
+   MUSETECH SOLUTIONS — motion redesign
+   Type: Space Grotesk (display) · Manrope (UI/body) · Cormorant (accent)
+   ============================================================ */
+
+:root {
+  /* ===== BASE — near-black navy ground, warm off-white ink ===== */
+  --bg:        #050814;   /* near-black navy ground            */
+  --surface:   #0C1020;   /* cards / raised                    */
+  --bg-2:      #0a0e1e;
+  --bg-3:      #11162a;
+  --line:      rgba(244,242,236,0.08);
+  --line-2:    rgba(244,242,236,0.15);
+  --fg:        #F4F2EC;   /* warm off-white — not pure white   */
+  --fg-soft:   rgba(244,242,236,0.62);
+  --fg-faint:  rgba(244,242,236,0.38);
+
+  /* ===== BRAND TOKENS (locked) ===== */
+  /* Creative Muse — leads with gold */
+  --muse:      #C9A94C;   /* brand gold — fills/accents        */
+  --muse-on:   #E0C77E;   /* LIGHT — text/borders on dark, AA  */
+  /* Tappit — leads with NAVY, gold accent */
+  --tappit:    #2D3350;   /* navy — section ground ONLY        */
+  --tappit-on: #F1BF4F;   /* gold — text/borders/CTA on dark   */
+  --tappit-blu:#1C46F2;   /* brighter blue — accent/hover only */
+  /* Auralis — leads with green */
+  --auralis:   #295D2C;   /* forest green — grounds/fills ONLY */
+  --auralis-on:#72B86C;   /* LIGHT sage — text/borders on dark */
+
+  /* tri-brand gradient — gold → gold → sage, all readable on dark */
+  --tri: linear-gradient(90deg, #C9A94C 0%, #F1BF4F 50%, #72B86C 100%);
+
+  /* universal gold thread + navy ground */
+  --gold:      #F1BF4F;
+  --gold-2:    #F8D27A;
+  --navy:      #2D3350;
+
+  /* neutral/parent accent (CTAs, focus) = gold thread, not violet */
+  --mercury:   #C9A94C;
+  --mercury-2: #E0C77E;
+  --ghost:     #E0C77E;
+
+  /* ===== legacy class hooks → remapped to brand spec =====
+     coral = Creative Muse · amethyst = Auralis · azure = Tappit
+     hooks resolve to the LIGHT (-on) variant so any on-dark text/
+     border use is AA-safe; *-2 holds the deep fill value.        */
+  --coral:     #E0C77E;  --coral-2:   #C9A94C;   /* Creative Muse — gold  */
+  --amethyst:  #72B86C;  --amethyst-2:#295D2C;   /* Auralis — green       */
+  --azure:     #F1BF4F;  --azure-2:   #F8D27A;   /* Tappit — gold accent  */
+
+  --maxw: 1280px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --accent: var(--gold);
+  --accent-2: var(--muse);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Satoshi', system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: color-mix(in oklch, var(--accent) 45%, transparent); color: #fff; }
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+.wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: clamp(20px, 5vw, 56px); }
+
+/* ---------- type ---------- */
+.display {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+.serif { font-family: 'Cormorant Garamond', serif; }
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.eyebrow::before {
+  content: "";
+  width: 28px; height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+/* ============================================================
+   scroll progress + grain
+   ============================================================ */
+.progress {
+  position: fixed; top: 0; left: 0; height: 2px; width: 100%;
+  transform: scaleX(0); transform-origin: 0 50%;
+  background: linear-gradient(90deg, #C9A94C 0%, #F1BF4F 50%, #72B86C 100%);
+  z-index: 200;
+  will-change: transform;
+}
+.grain {
+  position: fixed; inset: 0; z-index: 150; pointer-events: none;
+  opacity: 0.04; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   nav
+   ============================================================ */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 120;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px clamp(20px, 5vw, 56px);
+  transition: transform 0.5s var(--ease), background 0.4s ease, backdrop-filter 0.4s ease, padding 0.4s ease, border-color 0.4s ease;
+  border-bottom: 1px solid transparent;
+  background: rgba(5,8,20,0.55);
+  -webkit-backdrop-filter: blur(20px) saturate(1.1);
+  backdrop-filter: blur(20px) saturate(1.1);
+  border-bottom-color: rgba(255,255,255,0.06);
+}
+.nav.scrolled {
+  background: rgba(5,8,20,0.80);
+  backdrop-filter: blur(24px) saturate(1.2);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+  padding-block: 14px;
+  border-bottom-color: rgba(255,255,255,0.10);
+}
+.nav.hidden { transform: translateY(-110%); }
+
+.brandmark {
+  display: flex; align-items: center; gap: 12px;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300; letter-spacing: 0; font-size: 23px;
+}
+.brandmark .dot {
+  width: 11px; height: 11px; border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--coral), var(--amethyst), var(--azure), var(--coral));
+  box-shadow: 0 0 18px color-mix(in oklch, var(--amethyst) 60%, transparent);
+  animation: spin 8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.brandmark b { color: var(--gold); font-weight: 500; }
+.brandmark span { color: var(--fg); font-weight: 300; white-space: nowrap; }
+
+.nav-links { display: flex; align-items: center; gap: 34px; }
+.nav-links a {
+  font-size: 14.5px; font-weight: 500; color: var(--fg-soft);
+  position: relative; transition: color 0.3s ease;
+}
+.nav-links a::after {
+  content: ""; position: absolute; left: 0; bottom: -6px; height: 1.5px; width: 100%;
+  background: var(--fg); transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform 0.4s var(--ease);
+}
+.nav-links a:hover { color: var(--fg); }
+.nav-links a:hover::after { transform: scaleX(1); }
+
+.btn {
+  --b: var(--fg);
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: 'Satoshi', sans-serif; font-size: 14.5px; font-weight: 600;
+  padding: 12px 22px; border-radius: 100px;
+  border: 1px solid var(--line-2); color: var(--fg);
+  background: color-mix(in srgb, var(--ghost) 7%, transparent); cursor: pointer; white-space: nowrap;
+  transition: transform 0.4s var(--ease), background 0.4s var(--ease), color 0.3s ease, border-color 0.3s ease;
+  position: relative; overflow: hidden;
+}
+.btn .arrow { transition: transform 0.4s var(--ease); }
+.btn:hover { background: color-mix(in srgb, var(--ghost) 16%, transparent); color: var(--fg); border-color: color-mix(in srgb, var(--ghost) 26%, var(--line-2)); }
+.btn:hover .arrow { transform: translateX(4px); }
+.btn.solid { background: linear-gradient(135deg, #8B5CF6, #F1BF4F); color: #050814; border-color: transparent; font-weight: 600; }
+.btn.solid:hover { background: linear-gradient(135deg, #9d72f7, #f5cb6b); border-color: transparent; color: #050814; }
+.nav .btn { padding: 10px 20px; }
+.nav-links .btn { background: transparent; border-color: rgba(241,191,79,0.40); color: var(--gold); }
+.nav-links .btn:hover { background: rgba(241,191,79,0.10); border-color: rgba(241,191,79,0.62); color: var(--gold); }
+
+@media (max-width: 880px) { .nav-links a:not(.btn) { display: none; } }
+
+/* ============================================================
+   hero — interactive "three offerings" command center
+   ============================================================ */
+.hero {
+  position: relative; min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  overflow: hidden; isolation: isolate;
+}
+
+/* shared orb (also used by the contact CTA section) */
+.orb {
+  position: absolute; border-radius: 50%;
+  filter: blur(70px); opacity: 0.5; will-change: transform; mix-blend-mode: screen;
+}
+.orb.c1 { width: 46vw; height: 46vw; left: -6vw; top: 4vh; background: radial-gradient(circle at 30% 30%, var(--coral), transparent 65%); }
+.orb.c2 { width: 50vw; height: 50vw; right: -10vw; top: -6vh; background: radial-gradient(circle at 50% 50%, var(--amethyst), transparent 64%); }
+.orb.c3 { width: 42vw; height: 42vw; left: 22vw; bottom: -16vh; background: radial-gradient(circle at 50% 50%, var(--azure), transparent 66%); }
+
+/* ---- background stage ---- */
+.hero-bg { position: absolute; inset: 0; z-index: 0; }
+.hero-shader { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+
+.hero-grid {
+  position: absolute; inset: -2px;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 70px 70px; opacity: 0.28;
+  -webkit-mask-image: radial-gradient(120% 95% at 72% 24%, #000 0%, transparent 78%);
+          mask-image: radial-gradient(120% 95% at 72% 24%, #000 0%, transparent 78%);
+  animation: gridDrift 60s linear infinite;
+}
+@keyframes gridDrift { to { background-position: 70px 70px, 70px 70px; } }
+
+/* ===== AMBIENT TRI-BRAND BACKGROUND =====
+   Three deep brand blooms — gold / navy / green — drift slowly on the
+   near-black ground. Reads as "three brands, one house": quiet, not neon. */
+.bloom {
+  position: absolute; border-radius: 50%; filter: blur(110px);
+  mix-blend-mode: screen; will-change: transform, opacity;
+  transition: opacity 0.72s var(--ease-out), transform 0.72s var(--ease-out);
+}
+.b-muse    { width: 52vw; height: 52vw; left: 40vw; top: -16vh; opacity: 0.16; background: radial-gradient(circle, #C9A94C, transparent 64%); animation: bloomDrift 18s ease-in-out infinite; }
+.b-tappit  { width: 50vw; height: 50vw; left: 4vw;  top: 26vh;  opacity: 0.24; background: radial-gradient(circle, #2D3350, transparent 60%); animation: bloomDrift 20s ease-in-out -7s infinite; }
+.b-auralis { width: 50vw; height: 50vw; left: 54vw; top: 34vh;  opacity: 0.15; background: radial-gradient(circle, #295D2C, transparent 64%); animation: bloomDrift 16s ease-in-out -4s infinite; }
+@keyframes bloomDrift {
+  0%,100% { transform: translate3d(0,0,0) scale(1); }
+  33%     { transform: translate3d(2.2vw,-3vh,0) scale(1.08); }
+  66%     { transform: translate3d(-2vw,2.4vh,0) scale(0.95); }
+}
+
+/* full-bleed wash that resolves toward the hovered brand */
+.hero-wash {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
+  transition: opacity 0.72s var(--ease-out), background 0.72s var(--ease-out);
+}
+
+/* ===== hover/focus a brand → background WASHES toward it =====
+   slow (0.72s), eased — a resolve of light, never an instant flip.
+   the other two blooms recede. */
+.hero-bg[data-active] .bloom { opacity: 0.05; }
+.hero-bg[data-active="coral"]    .b-muse    { opacity: 0.30; transform: scale(1.14); }
+.hero-bg[data-active="azure"]    .b-tappit  { opacity: 0.42; transform: scale(1.14); }
+.hero-bg[data-active="amethyst"] .b-auralis { opacity: 0.34; transform: scale(1.14); }
+.hero-bg[data-active] .hero-wash { opacity: 1; }
+.hero-bg[data-active="coral"]    .hero-wash { background: radial-gradient(78% 70% at 72% 38%, rgba(201,169,76,0.18), transparent 70%); }
+.hero-bg[data-active="azure"]    .hero-wash { background: radial-gradient(78% 70% at 72% 38%, rgba(28,70,242,0.15),  transparent 70%); }
+.hero-bg[data-active="amethyst"] .hero-wash { background: radial-gradient(78% 70% at 72% 38%, rgba(114,184,108,0.17), transparent 70%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bloom { animation: none !important; }
+}
+
+/* ---- foreground ---- */
+.hero-row {
+  position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 48px; padding: clamp(20px, 5vw, 56px); padding-bottom: clamp(40px, 9vh, 104px);
+}
+.hero-content { max-width: 720px; }
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif; font-weight: 300;
+  font-size: clamp(46px, 9vw, 108px); line-height: 0.96; letter-spacing: -0.03em; margin-top: 22px;
+}
+.hero h1 .grad {
+  background: linear-gradient(90deg, #C9A94C 0%, #F1BF4F 50%, #72B86C 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-sub {
+  margin-top: 28px; max-width: 540px; font-size: clamp(16px, 2vw, 21px);
+  color: var(--fg-soft); line-height: 1.5;
+}
+.hero-sub em { font-style: normal; color: var(--fg); }
+
+.hero-cta { margin-top: clamp(28px, 4vh, 38px); display: flex; align-items: stretch; max-width: 460px; }
+.hero-input {
+  flex: 1; min-width: 0; height: 56px; padding: 0 22px;
+  background: color-mix(in srgb, var(--bg-2) 40%, transparent);
+  border: 1px solid var(--line-2); border-right: 0; border-radius: 40px 0 0 40px;
+  color: var(--fg); font-family: 'Satoshi', sans-serif; font-size: 15px;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  transition: border-color 0.3s ease;
+}
+.hero-input::placeholder { color: var(--fg-faint); }
+.hero-input:focus { outline: none; border-color: color-mix(in srgb, var(--mercury) 65%, var(--line-2)); }
+.hero-cta .btn.solid { border-radius: 0 40px 40px 0; height: 56px; padding: 0 26px; }
+.hero-note { margin-top: 16px; font-size: 13px; color: var(--fg-faint); display: inline-flex; align-items: center; gap: 8px; }
+
+/* interactive brand picks */
+.hero-pick { width: min(300px, 38vw); flex: none; display: flex; flex-direction: column; gap: 8px; }
+.hero-pick .pick-label { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--fg-faint); margin-bottom: 4px; }
+.pick {
+  --pc: var(--mercury);
+  text-align: left; cursor: pointer; width: 100%;
+  background: color-mix(in srgb, var(--bg-2) 50%, transparent);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border: 1px solid var(--line); border-radius: 4px; padding: 13px 15px;
+  color: var(--fg); display: flex; align-items: center; gap: 13px;
+  transition: border-color 0.4s ease, background 0.4s ease, transform 0.4s var(--ease);
+}
+.pick:hover, .pick:focus-visible {
+  outline: none; transform: translateX(-5px);
+  border-color: color-mix(in oklch, var(--pc) 55%, var(--line));
+  background: color-mix(in srgb, var(--bg-3) 64%, transparent);
+}
+.pick .pthumb { width: 42px; height: 42px; border-radius: 3px; background-size: cover; background-position: center; border: 1px solid var(--line-2); flex: none; }
+/* real brand imagery (one shared dark grade applied via ::before overlay) */
+.pick.amethyst .pthumb { background-image: url("assets/img/auralis-1.jpg"); background-position: center; }
+.pick.azure    .pthumb { background-image: url("assets/img/tappit-bamboo.webp"); background-position: center 42%; }
+/* Creative Muse has no live photo → designed gold-on-black brandmark tile */
+.pick.coral .pthumb {
+  position: relative; overflow: hidden;
+  background: radial-gradient(120% 120% at 30% 20%, color-mix(in srgb, var(--muse) 60%, #0b0b0b), #0b0b0b 72%);
+}
+.pick.coral .pthumb::after {
+  content: "M"; position: absolute; inset: 0; display: grid; place-items: center;
+  font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 26px;
+  color: var(--muse-on); line-height: 1;
+}
+.pick .pmeta { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.pick .pn { font-family: 'Satoshi', sans-serif; font-size: 14.5px; font-weight: 500; letter-spacing: -0.01em; }
+.pick .pt { font-size: 12px; color: var(--fg-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pick .pdot { width: 7px; height: 7px; border-radius: 50%; background: var(--pc); margin-left: auto; flex: none; box-shadow: 0 0 10px var(--pc); }
+
+@media (max-width: 900px) {
+  .hero-row { flex-direction: column; align-items: stretch; gap: 26px; }
+  .hero-pick { width: 100%; flex-direction: row; }
+  .hero-pick .pick-label { display: none; }
+  .pick { flex: 1; min-width: 0; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .pick .pdot { position: absolute; }
+  .pick .pt { display: none; }
+}
+@media (max-width: 560px) {
+  .pick .pthumb { width: 34px; height: 34px; }
+  .hero-cta { max-width: none; }
+}
+
+/* ============================================================
+   reveal primitives
+   ============================================================ */
+@keyframes revUp { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: none; } }
+@keyframes lineUp { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes omAnimProbe { from { opacity: 0; } to { opacity: 0.01; } }
+
+/* hidden pre-reveal states apply ONLY when the timeline is confirmed live (html.anim) */
+html.anim .reveal { opacity: 0; }
+html.anim .reveal.in { animation: revUp 1s var(--ease-out) both; }
+html.anim .reveal[data-delay="1"].in { animation-delay: 0.08s; }
+html.anim .reveal[data-delay="2"].in { animation-delay: 0.16s; }
+html.anim .reveal[data-delay="3"].in { animation-delay: 0.24s; }
+html.anim .reveal[data-delay="4"].in { animation-delay: 0.32s; }
+
+.lines .ln { display: block; overflow: hidden; }
+html.anim .lines .ln > span { transform: translateY(105%); }
+html.anim .lines.in .ln > span { animation: lineUp 1s var(--ease-out) both; }
+html.anim .lines.in .ln:nth-child(2) > span { animation-delay: 0.07s; }
+html.anim .lines.in .ln:nth-child(3) > span { animation-delay: 0.14s; }
+html.anim .lines.in .ln:nth-child(4) > span { animation-delay: 0.21s; }
+html.anim .lines.in .ln:nth-child(5) > span { animation-delay: 0.28s; }
+html.anim .lines.in .ln:nth-child(6) > span { animation-delay: 0.35s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.anim .reveal { opacity: 1 !important; animation: none !important; }
+  html.anim .lines .ln > span { transform: none !important; animation: none !important; }
+  .orb, .aurora { animation: none !important; }
+  .hero-grid, .motif.well, .motif.id::before, .motif.tech::before, .motif.tech::after { animation: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ============================================================
+   section base
+   ============================================================ */
+section { position: relative; }
+.sec { padding-block: clamp(96px, 14vh, 190px); }
+.sec-head { display: flex; flex-direction: column; gap: 22px; max-width: 880px; }
+
+/* ---------- manifesto ---------- */
+.manifesto { text-align: left; }
+.vision-wash { background: linear-gradient(160deg, rgba(139,92,246,0.05) 0%, rgba(5,8,20,0) 40%, rgba(13,148,136,0.05) 100%); }
+.manifesto .big {
+  font-family: 'Cormorant Garamond', serif; font-weight: 300;
+  font-size: clamp(30px, 5.2vw, 76px); line-height: 1.04; letter-spacing: -0.03em;
+  max-width: 16ch;
+}
+.manifesto .big em { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; }
+.manifesto .big .gw { display: inline-block; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.manifesto .big .gw-tech { background-image: linear-gradient(90deg, #F1BF4F, #F59E0B); }
+.manifesto .big .gw-well { background-image: linear-gradient(90deg, #2DD4BF, #0D9488); }
+.manifesto .big .gw-id   { background-image: linear-gradient(90deg, #A78BFA, #7C3AED); }
+html.anim .lines.in .gw { animation: gwPop 0.6s var(--ease-out) both; animation-delay: 0.22s; }
+@keyframes gwPop { from { opacity: 0.35; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+.manifesto .lead { margin-top: 40px; max-width: 640px; font-size: clamp(17px, 2vw, 21px); color: var(--fg-soft); }
+
+.pillar-grid { margin-top: 76px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.pcard {
+  --mx: 50%; --my: 50%;
+  display: flex; align-items: flex-start; gap: 20px;
+  border: 1px solid rgba(255,255,255,0.07); border-left: 2px solid transparent; border-radius: 16px;
+  padding: 28px 32px; background: rgba(255,255,255,0.02);
+  position: relative; overflow: hidden; isolation: isolate;
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.25s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+}
+.pcard > * { position: relative; z-index: 2; }
+/* pointer-tracked spotlight + specular (liquid glass) */
+.pcard::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none;
+  opacity: 0; transition: opacity 0.4s ease;
+  background:
+    radial-gradient(240px circle at var(--mx) var(--my), color-mix(in srgb, var(--pc) 32%, transparent), transparent 62%),
+    radial-gradient(120px circle at var(--mx) var(--my), rgba(255,255,255,0.16), transparent 60%);
+}
+.pcard:hover::before { opacity: 1; }
+.pcard::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+  transform: skewX(-12deg); opacity: 0; pointer-events: none;
+}
+.pcard:hover {
+  background: rgba(255,255,255,0.05); transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--pc) 40%, transparent);
+  border-left-color: var(--pc);
+  -webkit-backdrop-filter: blur(8px) saturate(1.3); backdrop-filter: blur(8px) saturate(1.3);
+  box-shadow:
+    0 18px 40px -22px color-mix(in srgb, var(--pc) 60%, #000),
+    0 0 0 1px color-mix(in srgb, var(--pc) 40%, transparent),
+    inset 0 1px 0 rgba(255,255,255,0.18);
+}
+.pcard:hover::after { animation: pcShimmer 0.7s ease; z-index: 1; }
+@keyframes pcShimmer { 0% { left: -60%; opacity: 1; } 100% { left: 120%; opacity: 0; } }
+.pcard .ic { flex: none; width: 28px; height: 28px; color: var(--pc); margin-top: 3px; transition: transform 0.3s ease; }
+.pcard:hover .ic { transform: scale(1.15); }
+.pcard .ic svg { width: 28px; height: 28px; display: block; }
+.pcard .pc-body { min-width: 0; }
+.pcard .num { font-family: 'Satoshi', sans-serif; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--pc); font-weight: 600; }
+.pcard h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 24px; letter-spacing: -0.02em; margin-top: 10px; color: var(--fg); }
+.pcard p { margin-top: 10px; color: var(--fg-soft); font-size: 15px; line-height: 1.55; }
+.p-tech { --pc: var(--azure); }
+.p-well { --pc: var(--amethyst); }
+.p-id   { --pc: var(--coral); }
+
+@media (max-width: 820px) { .pillar-grid { grid-template-columns: 1fr; } }
+
+/* ============================================================
+   brands
+   ============================================================ */
+.brands-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; flex-wrap: wrap; margin-bottom: 30px; }
+.brands-intro h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(34px, 6vw, 80px); letter-spacing: -0.03em; line-height: 0.98; }
+.brands-intro p { max-width: 380px; color: var(--fg-soft); font-size: 16px; }
+
+.brand {
+  --bc: var(--muse); --bc2: var(--muse-2);
+  position: relative; border-top: 1px solid var(--line);
+  padding-block: clamp(60px, 9vh, 120px);
+}
+.brand .row { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(36px, 6vw, 90px); align-items: center; }
+.brand.flip .row { grid-template-columns: 1fr 1.05fr; }
+.brand.flip .b-media { order: -1; }
+
+.b-index { font-family: 'Satoshi', sans-serif; font-size: 14px; letter-spacing: 0.22em; color: var(--bc); font-weight: 600; }
+.b-name { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(38px, 5.4vw, 68px); letter-spacing: -0.03em; line-height: 1; margin-top: 20px; }
+.b-name .accent { color: var(--bc); }
+.b-tag { margin-top: 14px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(20px, 2.6vw, 30px); color: color-mix(in oklch, var(--bc2) 85%, var(--fg)); }
+.b-desc { margin-top: 26px; max-width: 460px; color: var(--fg-soft); font-size: 16.5px; }
+.b-feats { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+.chip {
+  font-size: 13px; font-weight: 600; letter-spacing: 0.01em; padding: 8px 15px; border-radius: 100px;
+  border: 1px solid color-mix(in oklch, var(--bc) 35%, var(--line));
+  color: color-mix(in oklch, var(--bc2) 80%, var(--fg));
+  background: color-mix(in oklch, var(--bc) 8%, transparent);
+  transition: background 0.4s ease, transform 0.4s var(--ease);
+}
+.chip:hover { background: color-mix(in oklch, var(--bc) 20%, transparent); transform: translateY(-2px); }
+.b-link { margin-top: 34px; display: inline-flex; }
+.b-link .btn { --b: var(--bc); border-color: color-mix(in oklch, var(--bc) 45%, var(--line)); }
+.b-link .btn:hover { background: var(--bc); border-color: var(--bc); color: #0b0b12; }
+
+/* media */
+.b-media { position: relative; }
+.b-frame {
+  position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 4/5;
+  border: 1px solid var(--line-2);
+  box-shadow: 0 40px 90px -50px color-mix(in oklch, var(--bc) 60%, #000);
+  background:
+    repeating-linear-gradient(135deg, color-mix(in oklch, var(--bc) 7%, transparent) 0 14px, transparent 14px 28px),
+    radial-gradient(120% 100% at 30% 10%, color-mix(in oklch, var(--bc) 22%, var(--bg-2)), var(--bg-2));
+}
+.b-frame::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(150deg, color-mix(in oklch, var(--bc) 28%, transparent), transparent 50%, color-mix(in oklch, var(--bc2) 20%, transparent));
+  mix-blend-mode: overlay; z-index: 3;
+}
+.b-frame image-slot { width: 100%; height: 100%; }
+.b-glow { position: absolute; inset: -12% -12% -22%; z-index: -1; border-radius: 50%; filter: blur(70px); opacity: 0.4; background: radial-gradient(circle, var(--bc), transparent 65%); }
+.b-badge {
+  position: absolute; left: 18px; bottom: 18px; z-index: 4;
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: 'Satoshi', sans-serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.04em;
+  padding: 9px 15px; border-radius: 100px;
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+  backdrop-filter: blur(10px); border: 1px solid var(--line-2);
+}
+.b-badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--bc); box-shadow: 0 0 12px var(--bc); }
+
+.brand.coral { --bc: var(--coral); --bc2: var(--coral-2); }
+.brand.amethyst { --bc: var(--amethyst); --bc2: var(--amethyst-2); }
+.brand.azure { --bc: var(--azure); --bc2: var(--azure-2); }
+
+/* giant watermark numeral */
+.b-watermark {
+  position: absolute; z-index: 0; font-family: 'Satoshi', sans-serif; font-weight: 700;
+  font-size: clamp(180px, 34vw, 460px); line-height: 1; letter-spacing: -0.05em;
+  color: color-mix(in oklch, var(--bc) 9%, transparent);
+  top: 50%; transform: translateY(-50%); pointer-events: none; user-select: none;
+}
+.brand:not(.flip) .b-watermark { right: -2vw; }
+.brand.flip .b-watermark { left: -2vw; }
+
+@media (max-width: 900px) {
+  .brand .row, .brand.flip .row { grid-template-columns: 1fr; gap: 40px; }
+  .brand.flip .b-media { order: 0; }
+  .b-frame { aspect-ratio: 16/11; max-height: 60vh; }
+  .b-watermark { display: none; }
+}
+
+/* ============================================================
+   pinned brand storytelling
+   ============================================================ */
+.brand-scroll { position: relative; }
+.bs-track { position: relative; height: 320vh; }
+.bs-stage {
+  position: sticky; top: 0; height: 100svh; overflow: hidden;
+  background: var(--bg);
+}
+.bs-panel {
+  position: absolute; inset: 0; opacity: 0; will-change: opacity;
+  display: grid; grid-template-columns: 1.04fr 1fr;
+}
+.bs-panel.coral    { --bc: var(--coral);    --bc2: var(--coral-2); }
+.bs-panel.amethyst { --bc: var(--amethyst); --bc2: var(--amethyst-2); }
+.bs-panel.azure    { --bc: var(--azure);    --bc2: var(--azure-2); }
+.bs-panel::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(85% 110% at -4% 50%, color-mix(in oklch, var(--bc) 20%, transparent), transparent 58%);
+}
+
+.bs-copy {
+  position: relative; z-index: 3;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: clamp(28px, 7vw, 112px); gap: 0; max-width: 760px;
+  will-change: transform;
+}
+.bs-index { font-family: 'Satoshi', sans-serif; font-size: 13.5px; letter-spacing: 0.22em; color: var(--bc); font-weight: 600; text-transform: uppercase; }
+.bs-name { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(46px, 6.4vw, 92px); letter-spacing: -0.035em; line-height: 0.98; margin-top: 18px; }
+.bs-name .accent { color: var(--bc); }
+.bs-tag { margin-top: 16px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: clamp(21px, 2.7vw, 32px); color: color-mix(in oklch, var(--bc2) 88%, var(--fg)); }
+.bs-desc { margin-top: 24px; max-width: 480px; color: var(--fg-soft); font-size: clamp(15.5px, 1.7vw, 18px); line-height: 1.55; }
+.bs-feats { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+.bs-feats .chip {
+  font-size: 13px; font-weight: 600; padding: 8px 15px; border-radius: 100px;
+  border: 1px solid color-mix(in oklch, var(--bc) 38%, var(--line));
+  color: color-mix(in oklch, var(--bc2) 82%, var(--fg));
+  background: color-mix(in oklch, var(--bc) 8%, transparent);
+}
+.bs-link { margin-top: 36px; }
+.bs-link .btn { border-color: color-mix(in oklch, var(--bc) 48%, var(--line-2)); }
+.bs-link .btn:hover { background: var(--bc); border-color: var(--bc); color: #14141c; }
+
+.bs-media { position: relative; overflow: hidden; }
+.bs-img { position: absolute; inset: 0; background-size: cover; background-position: center; transform: scale(1.12); will-change: transform; }
+.bs-media::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 35%, transparent) 16%, transparent 40%),
+    linear-gradient(0deg, color-mix(in srgb, var(--bg) 55%, transparent), transparent 30%),
+    linear-gradient(160deg, color-mix(in oklch, var(--bc) 18%, transparent), transparent 55%);
+  mix-blend-mode: normal;
+}
+.bs-badge {
+  position: absolute; right: clamp(20px, 3vw, 40px); bottom: clamp(20px, 3vw, 40px); z-index: 4;
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: 'Satoshi', sans-serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.04em;
+  padding: 9px 15px; border-radius: 100px;
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid var(--line-2); color: var(--fg);
+}
+.bs-badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--bc); box-shadow: 0 0 12px var(--bc); }
+
+/* progress indicator */
+.bs-hud {
+  position: absolute; right: clamp(18px, 3vw, 40px); top: 50%; transform: translateY(-50%);
+  z-index: 6; display: flex; flex-direction: column; align-items: center; gap: 16px;
+}
+.bs-rail { width: 2px; height: 120px; background: var(--line-2); border-radius: 2px; overflow: hidden; position: relative; }
+.bs-rail-fill { position: absolute; top: 0; left: 0; width: 100%; height: 100%; transform-origin: 0 0; transform: scaleY(0); background: linear-gradient(var(--coral), var(--amethyst), var(--azure)); }
+.bs-count { font-family: 'Satoshi', sans-serif; font-size: 13px; letter-spacing: 0.12em; color: var(--fg-soft); }
+.bs-count i { color: var(--fg-faint); font-style: normal; margin: 0 1px; }
+
+@media (max-width: 900px) {
+  .bs-panel { grid-template-columns: 1fr; }
+  .bs-media { position: absolute; inset: 0; z-index: 0; }
+  .bs-media::after {
+    background:
+      linear-gradient(0deg, var(--bg) 4%, color-mix(in srgb, var(--bg) 55%, transparent) 38%, color-mix(in srgb, var(--bg) 20%, transparent) 70%),
+      linear-gradient(160deg, color-mix(in oklch, var(--bc) 16%, transparent), transparent 60%);
+  }
+  .bs-copy { justify-content: flex-end; padding-bottom: 16vh; max-width: none; }
+  .bs-hud { top: auto; bottom: 5vh; transform: none; flex-direction: row; }
+  .bs-rail { width: 90px; height: 2px; }
+  .bs-rail-fill { transform-origin: 0 0; }
+}
+
+/* ============================================================
+   cursor glow
+   ============================================================ */
+.cursor-glow {
+  position: fixed; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%;
+  margin: -140px 0 0 -140px; z-index: 90; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, color-mix(in srgb, var(--ghost) 10%, transparent), transparent 60%);
+  mix-blend-mode: screen; transition: opacity 0.6s ease; will-change: transform;
+}
+.cursor-glow.on { opacity: 0.55; }
+@media (hover: none) { .cursor-glow { display: none; } }
+
+/* ============================================================
+   marquee
+   ============================================================ */
+.marquee { padding-block: 30px; border-block: 1px solid var(--line); overflow: hidden; white-space: nowrap; }
+.marquee .track { display: inline-flex; gap: 52px; will-change: transform; }
+.marquee span {
+  font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(22px, 3.4vw, 40px);
+  letter-spacing: -0.02em; color: var(--fg-faint); display: inline-flex; align-items: center; gap: 52px;
+}
+.marquee span::after { content: "✦"; color: var(--gold); font-size: 0.5em; }
+
+/* ============================================================
+   stats / vision
+   ============================================================ */
+.vision { background: linear-gradient(180deg, var(--bg), var(--bg-2)); border-block: 1px solid var(--line); }
+.stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 70px; }
+.stat { padding: 14px 30px; border-left: 1px solid var(--line); }
+.stat:first-child { border-left: 0; padding-left: 0; }
+.stat .n { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(54px, 8vw, 104px); letter-spacing: -0.04em; line-height: 1; }
+.stat .n .grad { background: linear-gradient(120deg, var(--coral), var(--amethyst), var(--azure)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stat .l { margin-top: 16px; color: var(--fg-soft); font-size: 15px; max-width: 22ch; }
+@media (max-width: 760px) {
+  .stat-grid { grid-template-columns: 1fr; gap: 36px; }
+  .stat { border-left: 0; padding: 0; border-top: 1px solid var(--line); padding-top: 28px; }
+  .stat:first-child { border-top: 0; padding-top: 0; }
+}
+
+/* ============================================================
+   approach
+   ============================================================ */
+.approach .sec-head { margin-bottom: 64px; }
+.approach h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(32px, 5.4vw, 72px); letter-spacing: -0.03em; line-height: 1; max-width: 14ch; }
+.val-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+.val { background: var(--bg); padding: 40px 36px; transition: background 0.5s ease; }
+.val:hover { background: var(--bg-2); }
+.val .k { font-family: 'Satoshi', sans-serif; font-size: 13px; letter-spacing: 0.18em; color: var(--fg-faint); font-weight: 600; }
+.val h4 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 23px; letter-spacing: -0.02em; margin-top: 18px; }
+.val p { margin-top: 12px; color: var(--fg-soft); font-size: 15.5px; }
+@media (max-width: 720px) { .val-grid { grid-template-columns: 1fr; } }
+
+/* ============================================================
+   contact / cta
+   ============================================================ */
+.cta { position: relative; overflow: hidden; }
+.cta-mesh { position: absolute; inset: 0; z-index: -1; }
+.cta-mesh .orb { opacity: 0.4; }
+.cta-inner { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.cta h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(40px, 8vw, 116px); letter-spacing: -0.04em; line-height: 0.98; }
+.cta h2 em { font-family: 'Cormorant Garamond', serif; font-style: italic; }
+.cta p { margin-top: 28px; max-width: 520px; color: var(--fg-soft); font-size: clamp(17px, 2vw, 20px); }
+.cta-actions { margin-top: 44px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+.cta .loc { margin-top: 40px; font-size: 13.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-faint); display: inline-flex; gap: 10px; align-items: center; }
+
+/* ============================================================
+   footer
+   ============================================================ */
+.foot { border-top: 1px solid var(--line); padding-block: 56px 40px; }
+.foot-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 30px; }
+.foot .brandmark { font-size: 22px; margin-bottom: 18px; }
+.foot p.tiny { color: var(--fg-faint); font-size: 14px; max-width: 30ch; }
+.foot .col h5 { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-faint); margin-bottom: 18px; font-weight: 600; }
+.foot .col a { display: block; color: var(--fg-soft); font-size: 15px; padding: 6px 0; transition: color 0.3s ease, transform 0.3s var(--ease); }
+.foot .col a:hover { color: var(--fg); transform: translateX(4px); }
+.foot-bot { margin-top: 50px; padding-top: 26px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--fg-faint); font-size: 13.5px; }
+@media (max-width: 820px) { .foot-top { grid-template-columns: 1fr 1fr; gap: 40px 30px; } }
+@media (max-width: 480px) { .foot-top { grid-template-columns: 1fr; } }
+
+/* gradient divider thread */
+.divider { height: 1px; border: 0; margin: 0; background: linear-gradient(90deg, transparent, #8B5CF6 25%, #F1BF4F 50%, #0D9488 75%, transparent); opacity: 0.4; }
+
+/* footer brand links in accent */
+.foot .col a.fb-muse { color: rgba(167,139,250,0.5); }
+.foot .col a.fb-muse:hover { color: #A78BFA; }
+.foot .col a.fb-aura { color: rgba(45,212,191,0.5); }
+.foot .col a.fb-aura:hover { color: #2DD4BF; }
+.foot .col a.fb-tapp { color: rgba(241,191,79,0.5); }
+.foot .col a.fb-tapp:hover { color: #F1BF4F; }
+
+/* subtle section brand tints */
+.vision .wrap { position: relative; z-index: 1; }
+.vision::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse at 82% 50%, rgba(241,191,79,0.07), transparent 60%); }
+.cta::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at 50% 62%, rgba(139,92,246,0.12), transparent 62%); }
+
+/* magnetic */
+.mag { will-change: transform; }
+
+/* ============================================================
+   ============  V2 REDESIGN OVERRIDES  ========================
+   ============================================================ */
+
+/* ---------- hero background: ambient orbs + hover image reveal ---------- */
+.hero-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: var(--bg); }
+.hero-orb { position: absolute; border-radius: 50%; pointer-events: none; z-index: 0; will-change: transform; }
+.hero-orb.o1 {
+  width: 700px; height: 700px; top: -150px; left: -200px; filter: blur(100px);
+  background: radial-gradient(circle, rgba(139,92,246,0.22), transparent 70%);
+  animation: pulse1 9s ease-in-out infinite;
+}
+.hero-orb.o2 {
+  width: 600px; height: 600px; top: 80px; left: 38%; transform: translateX(-50%); filter: blur(120px);
+  background: radial-gradient(circle, rgba(45,51,80,0.35), transparent 70%);
+  animation: pulse2 9s ease-in-out infinite 3s;
+}
+.hero-orb.o3 {
+  width: 650px; height: 650px; top: -80px; right: -150px; filter: blur(100px);
+  background: radial-gradient(circle, rgba(13,148,136,0.18), transparent 70%);
+  animation: pulse3 9s ease-in-out infinite 6s;
+}
+@keyframes pulse1 { 0%,100% { transform: scale(1) translateY(0); } 50% { transform: scale(1.1) translateY(-15px); } }
+@keyframes pulse2 { 0%,100% { transform: translateX(-50%) scale(1) translateY(0); } 50% { transform: translateX(-50%) scale(1.1) translateY(-15px); } }
+@keyframes pulse3 { 0%,100% { transform: scale(1) translateY(0); } 50% { transform: scale(1.1) translateY(-15px); } }
+
+.hero-reveal {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background-size: cover; background-position: center;
+  opacity: 0; transition: opacity 0.5s ease;
+}
+.hero-reveal.azure { background-position: center 40%; }
+.hero-bg[data-active="coral"]    .hero-reveal.coral    { opacity: 0.35; }
+.hero-bg[data-active="amethyst"] .hero-reveal.amethyst { opacity: 0.35; }
+.hero-bg[data-active="azure"]    .hero-reveal.azure    { opacity: 0.35; }
+/* readability veil above orbs + image */
+.hero-bg::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    linear-gradient(100deg, rgba(5,8,20,0.82) 0%, rgba(5,8,20,0.40) 34%, rgba(5,8,20,0.04) 62%, rgba(5,8,20,0.14) 100%),
+    linear-gradient(0deg, rgba(5,8,20,0.85) 2%, rgba(5,8,20,0.10) 46%, transparent 72%);
+}
+
+/* ---------- hero CTA: two pill buttons ---------- */
+.hero-cta { margin-top: clamp(28px, 4vh, 38px); display: flex; gap: 14px; flex-wrap: wrap; max-width: none; }
+.hbtn {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: 'Satoshi', sans-serif; font-size: 13px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 14px 32px; border-radius: 100px; border: none; cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.hbtn-primary { background: linear-gradient(90deg, #C9A94C 0%, #F1BF4F 52%, #72B86C 100%); color: #050814; }
+.hbtn-primary:hover { opacity: 0.92; transform: translateY(-2px); box-shadow: 0 10px 30px -10px rgba(201,169,76,0.5); }
+.hbtn-ghost { background: transparent; border: 1px solid var(--line-2); color: var(--fg-soft); }
+.hbtn-ghost:hover { border-color: color-mix(in srgb, var(--muse-on) 55%, var(--line-2)); color: var(--fg); }
+.hbtn .arrow { transition: transform 0.2s ease; }
+.hbtn-ghost:hover .arrow { transform: translateX(4px); }
+.hero-note { margin-top: 16px; font-size: 11px; font-style: italic; color: var(--fg-faint); }
+
+/* ---------- hero picks: premium brand cards ----------
+   resting left border = LIGHT (-on) variant; on hover/focus it lights to
+   the full brand color with a soft inner glow and the card lifts 4px.
+   --pc = light/-on accent · --pc-full = deep brand fill                 */
+.pick {
+  position: relative; border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  border: 1px solid var(--line); border-left: 3px solid var(--pc);
+  transition: transform 0.7s var(--ease-out), border-color 0.7s var(--ease-out),
+              border-left-color 0.7s var(--ease-out), background 0.7s var(--ease-out),
+              box-shadow 0.7s var(--ease-out);
+}
+.pick:hover, .pick:focus-visible, .pick.is-active {
+  outline: none; transform: translateY(-4px);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  border-color: color-mix(in srgb, var(--pc) 26%, var(--line));
+  border-left-color: var(--pc-full);
+  box-shadow: inset 3px 0 22px color-mix(in srgb, var(--pc-full) 34%, transparent),
+              0 18px 44px -22px rgba(0,0,0,0.8);
+}
+.pick:focus-visible { box-shadow: 0 0 0 2px var(--pc), inset 3px 0 22px color-mix(in srgb, var(--pc-full) 34%, transparent); }
+.pick.coral    { --pc: var(--muse-on);    --pc-full: var(--muse); }
+.pick.amethyst { --pc: var(--auralis-on); --pc-full: var(--auralis-on); }
+.pick.azure    { --pc: var(--tappit-on);  --pc-full: var(--tappit-on); }
+/* Tappit leads with NAVY ground (gold accent) — never reads as Muse's gold */
+.pick.azure {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tappit) 92%, #000) 0%, color-mix(in srgb, var(--tappit) 70%, #05070f) 100%);
+}
+.pick.azure:hover, .pick.azure:focus-visible {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tappit) 98%, #000) 0%, color-mix(in srgb, var(--tappit) 80%, #05070f) 100%);
+}
+.pick .pthumb { border-radius: 9px; }
+.pick .pn { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 19px; letter-spacing: 0; line-height: 1.05; color: var(--fg); }
+.pick.azure .pn { color: var(--fg); }
+.pick .pt { font-family: 'Satoshi', sans-serif; font-size: 11.5px; letter-spacing: 0.02em; color: var(--fg-soft); }
+
+/* ---------- merged "standard of craft" section ---------- */
+.merged .stat-row {
+  display: flex; align-items: flex-start; justify-content: center; flex-wrap: wrap;
+  gap: 0; margin: 56px 0 64px; padding: 60px 0;
+  border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.merged .stat-row .stat {
+  flex: 1; min-width: 200px; text-align: center;
+  padding: 4px 36px; border-left: 1px solid rgba(255,255,255,0.1); border-top: 0;
+}
+.merged .stat-row .stat:first-child { border-left: 0; }
+.merged .stat-row .stat .n { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(48px, 6vw, 64px); line-height: 1; letter-spacing: -0.03em; }
+.merged .stat-row .stat .l { margin: 14px auto 0; font-size: 12px; color: var(--fg-soft); max-width: 22ch; }
+.merged .val-grid { margin-top: 8px; }
+.merged .val { position: relative; }
+.merged .val .k { font-weight: 600; }
+.merged .val.v-gold   .k { color: var(--gold); }
+.merged .val.v-teal   .k { color: var(--amethyst); }
+.merged .val.v-violet .k { color: var(--coral); }
+@media (max-width: 760px) {
+  .merged .stat-row { flex-direction: column; gap: 36px; padding: 40px 0; }
+  .merged .stat-row .stat { border-left: 0; padding: 0; }
+}
+
+/* ============================================================
+   brand sections — natural scroll, full viewport
+   ============================================================ */
+.bsec {
+  position: relative; min-height: 100svh; display: flex; align-items: center;
+  padding-block: clamp(80px, 12vh, 140px); overflow: hidden; isolation: isolate;
+}
+.bsec.coral    { --bc: var(--coral);    --bc2: var(--coral-2);
+  background: linear-gradient(160deg, rgba(139,92,246,0.07) 0%, transparent 55%), radial-gradient(ellipse at 80% 50%, rgba(139,92,246,0.10), transparent 60%); }
+.bsec.azure    { --bc: var(--azure);    --bc2: var(--azure-2);
+  background: linear-gradient(160deg, rgba(45,51,80,0.28) 0%, transparent 55%), radial-gradient(ellipse at 20% 50%, rgba(241,191,79,0.07), transparent 60%); }
+.bsec.amethyst { --bc: var(--amethyst); --bc2: var(--amethyst-2);
+  background: linear-gradient(160deg, rgba(13,148,136,0.07) 0%, transparent 55%), radial-gradient(ellipse at 70% 50%, rgba(13,148,136,0.10), transparent 60%); }
+
+.bsec-row { display: grid; grid-template-columns: 1.04fr 1fr; gap: clamp(36px, 6vw, 90px); align-items: center; width: 100%; position: relative; }
+.bsec-row.flip { grid-template-columns: 1fr 1.04fr; }
+.bsec-row.flip .bsec-media { order: -1; }
+
+.bsec-copy { display: flex; flex-direction: column; max-width: 620px; }
+.bsec-index { font-family: 'Satoshi', sans-serif; font-size: 13px; letter-spacing: 0.22em; color: var(--bc); font-weight: 600; text-transform: uppercase; }
+.bsec-name { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(46px, 6.2vw, 88px); letter-spacing: -0.035em; line-height: 0.98; margin-top: 18px; }
+.bsec-name .accent { color: var(--bc); }
+.bsec-tag { margin-top: 16px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400; font-size: clamp(20px, 2.6vw, 30px); color: color-mix(in oklch, var(--bc2) 86%, var(--fg)); }
+.bsec-desc { margin-top: 24px; max-width: 480px; color: var(--fg-soft); font-size: clamp(15.5px, 1.7vw, 18px); line-height: 1.55; }
+.bsec-feats { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+.bsec-feats .chip {
+  font-size: 12px; font-weight: 500; padding: 7px 16px; border-radius: 100px;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.75); transition: all 0.2s ease;
+}
+.bsec-feats .chip:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.25); }
+
+.bcta {
+  display: inline-flex; align-items: center; gap: 9px; margin-top: 34px;
+  background: transparent; border: 1px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.8);
+  border-radius: 100px; padding: 13px 28px; font-size: 13px; font-weight: 500; letter-spacing: 0.06em;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.bcta:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.5); color: #fff; }
+.bcta .arrow { transition: transform 0.2s ease; }
+.bcta:hover .arrow { transform: translateX(5px); }
+
+.bsec-media { position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 4/5; border: 1px solid var(--line-2); box-shadow: 0 40px 90px -50px color-mix(in oklch, var(--bc) 60%, #000); }
+.bsec-img { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.bsec-media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(160deg, color-mix(in oklch, var(--bc) 14%, transparent), transparent 55%); }
+.bsec-badge {
+  position: absolute; right: 18px; bottom: 18px; z-index: 4;
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: 'Satoshi', sans-serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.04em;
+  padding: 9px 15px; border-radius: 100px;
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--line-2);
+}
+.bsec-badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--bc); box-shadow: 0 0 12px var(--bc); }
+
+/* transition bands */
+.band { height: 120px; }
+.band-ct { background: linear-gradient(180deg, rgba(139,92,246,0.05) 0%, rgba(45,51,80,0.07) 100%); }
+.band-ta { background: linear-gradient(180deg, rgba(45,51,80,0.07) 0%, rgba(13,148,136,0.05) 100%); }
+
+@media (max-width: 900px) {
+  .bsec-row, .bsec-row.flip { grid-template-columns: 1fr; gap: 36px; }
+  .bsec-row.flip .bsec-media { order: -1; }
+  .bsec-media { aspect-ratio: 16/11; max-height: 56vh; }
+  .bsec-badge { right: 14px; bottom: 14px; }
+}
+
+/* ---------- brand section scroll entrance ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.anim .bsec .a-up { opacity: 0; transform: translateY(28px); transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out); }
+  html.anim .bsec .a-x  { opacity: 0; transform: translateX(-16px); transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out); }
+  html.anim .bsec .a-pop{ opacity: 0; transform: scale(0.9); transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out); }
+  html.anim .bsec .a-fade { opacity: 0; transition: opacity 0.5s var(--ease-out); }
+  html.anim .bsec .a-img { opacity: 0; transform: scale(1.04); transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out); transition-delay: 0.15s; }
+  html.anim .bsec.in .a-up,
+  html.anim .bsec.in .a-x,
+  html.anim .bsec.in .a-pop,
+  html.anim .bsec.in .a-fade { opacity: 1; transform: none; }
+  html.anim .bsec.in .a-img { opacity: 1; transform: scale(1); }
+  html.anim .bsec.in [data-d="1"] { transition-delay: 0.10s; }
+  html.anim .bsec.in [data-d="2"] { transition-delay: 0.20s; }
+  html.anim .bsec.in [data-d="3"] { transition-delay: 0.30s; }
+  html.anim .bsec.in [data-d="4"] { transition-delay: 0.40s; }
+  html.anim .bsec.in [data-d="5"] { transition-delay: 0.46s; }
+  html.anim .bsec.in [data-d="6"] { transition-delay: 0.52s; }
+  html.anim .bsec.in [data-d="7"] { transition-delay: 0.58s; }
+  html.anim .bsec.in [data-d="8"] { transition-delay: 0.60s; }
+  html.anim .bsec.in [data-d="9"] { transition-delay: 0.70s; }
+}
+</style>
+<script>document.documentElement.classList.add('anim');</script>
+</head>
+<body>
+
+
+
+<div class="progress"></div>
+<div class="grain"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<!-- ===================== NAV ===================== -->
+<nav class="nav">
+  <a class="brandmark" href="#top" aria-label="Musetech Solutions home">
+    <span class="dot"></span>
+    <span>Muse<b>tech</b> Solutions</span>
+  </a>
+  <div class="nav-links">
+    <a href="#vision">Vision</a>
+    <a href="#brands">Brands</a>
+    <a href="#approach">Approach</a>
+    <a href="#contact" class="btn mag">Get in touch <span class="arrow">→</span></a>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero" id="top" data-screen-label="Hero">
+  <div class="hero-bg" id="heroBg" aria-hidden="true">
+    <span class="bloom b-muse"></span>
+    <span class="bloom b-tappit"></span>
+    <span class="bloom b-auralis"></span>
+    <span class="hero-wash"></span>
+  </div>
+
+  <div class="hero-row">
+    <div class="hero-content">
+      <p class="eyebrow reveal">Dubai · United Arab Emirates</p>
+      <h1 class="lines">
+        <span class="ln"><span>Three Brands.</span></span>
+        <span class="ln"><span class="grad">One Vision.</span></span>
+      </h1>
+      <p class="hero-sub reveal" data-delay="2">
+        Thoughtfully curated to support modern growth — blending
+        <em>technology</em>, <em>wellness</em>, and <em>digital identity</em>
+        for a new generation in Dubai and the UAE.
+      </p>
+      <div class="hero-cta reveal" data-delay="3">
+        <button class="hbtn hbtn-primary mag" type="button" data-scroll="#brands">Explore our brands</button>
+        <a class="hbtn hbtn-ghost mag" href="#contact">Get in touch <span class="arrow">→</span></a>
+      </div>
+      <p class="hero-note reveal" data-delay="3">Hover a brand to explore its world →</p>
+    </div>
+
+    <div class="hero-pick reveal" data-delay="2" role="group" aria-label="Our three brands">
+      <span class="pick-label">Three brands</span>
+      <button class="pick coral" type="button" data-theme="coral">
+        <span class="pthumb"></span>
+        <span class="pmeta"><span class="pn">Creative Muse</span><span class="pt">Marketing &amp; Creative</span></span>
+      </button>
+      <button class="pick amethyst" type="button" data-theme="amethyst">
+        <span class="pthumb"></span>
+        <span class="pmeta"><span class="pn">Auralis Crystals</span><span class="pt">Wellness &amp; Energy</span></span>
+      </button>
+      <button class="pick azure" type="button" data-theme="azure">
+        <span class="pthumb"></span>
+        <span class="pmeta"><span class="pn">Tappit</span><span class="pt">Technology &amp; Identity</span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<hr class="divider">
+
+<!-- ===================== VISION / MANIFESTO ===================== -->
+<section class="sec manifesto vision-wash" id="vision" data-screen-label="One Vision">
+  <div class="wrap">
+    <p class="eyebrow reveal">One vision</p>
+    <h2 class="big lines" style="margin-top:26px">
+      <span class="ln"><span>We blend <span class="gw gw-tech">technology</span>,</span></span>
+      <span class="ln"><span><span class="gw gw-well">wellness</span>, and <span class="gw gw-id">digital</span></span></span>
+      <span class="ln"><span><span class="gw gw-id">identity</span> into one <em>vision</em>.</span></span>
+    </h2>
+    <p class="lead reveal" data-delay="2">
+      Musetech Solutions is a Dubai-born house of brands. Each one stands on its own —
+      but together they form a single, considered ecosystem built to help modern
+      businesses and individuals grow with intention.
+    </p>
+
+    <div class="pillar-grid">
+      <article class="pcard p-tech reveal" data-delay="1">
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 9a6 6 0 0 1 0 6"></path><path d="M11 6.5a10 10 0 0 1 0 11"></path><path d="M15 4.5a14 14 0 0 1 0 15"></path></svg>
+        </span>
+        <div class="pc-body">
+          <span class="num">01 — Technology</span>
+          <h3>Tools that move you forward</h3>
+          <p>Smart, tappable digital products that make connection effortless and modern identity instant.</p>
+        </div>
+      </article>
+
+      <article class="pcard p-well reveal" data-delay="2">
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h12l3 6-9 12L3 9l3-6Z"></path><path d="M3 9h18M9 3 6 9l6 12M15 3l3 6-6 12"></path></svg>
+        </span>
+        <div class="pc-body">
+          <span class="num">02 — Wellness</span>
+          <h3>Energy, balance &amp; intention</h3>
+          <p>Naturally sourced crystals and wellness pieces curated to bring calm and clarity to everyday life.</p>
+        </div>
+      </article>
+
+      <article class="pcard p-id reveal" data-delay="3">
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 1.5c.7 5.6 3.2 8.3 8.5 9-5.3.7-7.8 3.4-8.5 9-.7-5.6-3.2-8.3-8.5-9 5.3-.7 7.8-3.4 8.5-9Z"></path></svg>
+        </span>
+        <div class="pc-body">
+          <span class="num">03 — Digital Identity</span>
+          <h3>Brands worth remembering</h3>
+          <p>Creative marketing and digital identity work that helps you show up sharper, everywhere it matters.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===================== BRANDS (natural scroll) ===================== -->
+<div id="brands"></div>
+
+<!-- 01 Creative Muse -->
+<section class="bsec coral" data-brand="" data-screen-label="Creative Muse">
+  <div class="wrap bsec-row">
+    <div class="bsec-copy">
+      <span class="bsec-index a-x">01 — Marketing &amp; Creative</span>
+      <h3 class="bsec-name a-up" data-d="1">Creative <span class="accent">Muse</span></h3>
+      <p class="bsec-tag a-up" data-d="2">Creative growth, thoughtfully crafted.</p>
+      <p class="bsec-desc a-up" data-d="3">A full-service creative studio shaping brands that resonate — strategy, design, content and campaigns built to help modern businesses in the UAE stand out and scale.</p>
+      <div class="bsec-feats">
+        <span class="chip a-pop" data-d="4">Brand Strategy</span>
+        <span class="chip a-pop" data-d="5">Social &amp; Content</span>
+        <span class="chip a-pop" data-d="6">Campaigns</span>
+        <span class="chip a-pop" data-d="7">Web &amp; Design</span>
+      </div>
+      <div class="bsec-link a-up" data-d="8"><a class="bcta mag" href="https://creativemuse.co/" target="_blank" rel="noopener">Discover Creative Muse <span class="arrow">→</span></a></div>
+    </div>
+    <div class="bsec-media">
+      <div class="bsec-img a-img" style="background-image:url(&quot;efdc8c76-2cd4-4865-9521-2e8c24003dfa&quot;)"></div>
+    </div>
+    <span class="bsec-badge a-fade" data-d="9"><i></i> creativemuse.ae</span>
+  </div>
+</section>
+
+<div class="band band-ct"></div>
+
+<!-- 03 Tappit -->
+<section class="bsec azure" data-brand="" data-screen-label="Tappit">
+  <div class="wrap bsec-row flip">
+    <div class="bsec-copy">
+      <span class="bsec-index a-x">03 — Technology &amp; Identity</span>
+      <h3 class="bsec-name a-up" data-d="1">Tap<span class="accent">pit</span></h3>
+      <p class="bsec-tag a-up" data-d="2">Your digital identity, one tap away.</p>
+      <p class="bsec-desc a-up" data-d="3">Smart NFC business cards and digital profiles that share who you are instantly — no app, no paper. A modern, sustainable way to connect and be remembered.</p>
+      <div class="bsec-feats">
+        <span class="chip a-pop" data-d="4">Smart NFC Cards</span>
+        <span class="chip a-pop" data-d="5">Digital Profiles</span>
+        <span class="chip a-pop" data-d="6">One Tap Sharing</span>
+        <span class="chip a-pop" data-d="7">Sustainable Bamboo</span>
+      </div>
+      <div class="bsec-link a-up" data-d="8"><a class="bcta mag" href="#contact">Discover Tappit <span class="arrow">→</span></a></div>
+    </div>
+    <div class="bsec-media">
+      <div class="bsec-img a-img" style="background-image:url(&quot;a1fb96bc-ccdc-46ac-a294-67753d1901a6&quot;)"></div>
+    </div>
+    <span class="bsec-badge a-fade" data-d="9"><i></i> tappit.ae</span>
+  </div>
+</section>
+
+<div class="band band-ta"></div>
+
+<!-- 02 Auralis -->
+<section class="bsec amethyst" data-brand="" data-screen-label="Auralis Crystals">
+  <div class="wrap bsec-row">
+    <div class="bsec-copy">
+      <span class="bsec-index a-x">02 — Wellness &amp; Crystals</span>
+      <h3 class="bsec-name a-up" data-d="1">Auralis <span class="accent">Crystals</span></h3>
+      <p class="bsec-tag a-up" data-d="2">Wellness through natural energy.</p>
+      <p class="bsec-desc a-up" data-d="3">A curated Dubai crystal house offering ethically sourced stones, healing pieces and intentional gifts — chosen to bring balance, calm and a little more meaning into daily life.</p>
+      <div class="bsec-feats">
+        <span class="chip a-pop" data-d="4">Healing Crystals</span>
+        <span class="chip a-pop" data-d="5">Curated Sets</span>
+        <span class="chip a-pop" data-d="6">Gifting</span>
+        <span class="chip a-pop" data-d="7">Wellness Rituals</span>
+      </div>
+      <div class="bsec-link a-up" data-d="8"><a class="bcta mag" href="#contact">Discover Auralis <span class="arrow">→</span></a></div>
+    </div>
+    <div class="bsec-media">
+      <div class="bsec-img a-img" style="background-image:url(&quot;51ddb972-0f67-4960-860a-f9cf6ec1e74b&quot;)"></div>
+    </div>
+    <span class="bsec-badge a-fade" data-d="9"><i></i> @crystalshopdxb</span>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===================== MERGED: STANDARD OF CRAFT ===================== -->
+<section class="sec merged" id="approach" data-screen-label="Standard of craft">
+  <div class="wrap">
+    <p class="eyebrow reveal">One ecosystem</p>
+    <h2 class="big lines" style="margin-top:24px;font-size:clamp(28px,4.4vw,60px)">
+      <span class="ln"><span>Independent brands.</span></span>
+      <span class="ln"><span>A shared standard of <em>craft</em>.</span></span>
+    </h2>
+
+    <div class="stat-row">
+      <div class="stat reveal" data-delay="1">
+        <div class="n"><span data-count="3">3</span></div>
+        <div class="l">Distinct brands under one considered roof.</div>
+      </div>
+      <div class="stat reveal" data-delay="2">
+        <div class="n"><span class="grad">1</span></div>
+        <div class="l">Unified vision guiding every decision.</div>
+      </div>
+      <div class="stat reveal" data-delay="3">
+        <div class="n">UAE</div>
+        <div class="l">Proudly built in Dubai, for the region and beyond.</div>
+      </div>
+    </div>
+
+    <div class="val-grid">
+      <article class="val reveal v-gold">
+        <span class="k">01</span>
+        <h4>Thoughtful by default</h4>
+        <p>Nothing is added for the sake of it. Every brand, product and detail earns its place.</p>
+      </article>
+      <article class="val reveal v-teal" data-delay="1">
+        <span class="k">02</span>
+        <h4>Modern foundations</h4>
+        <p>Technology-first thinking keeps each brand fast, relevant and ready for what's next.</p>
+      </article>
+      <article class="val reveal v-violet" data-delay="2">
+        <span class="k">03</span>
+        <h4>Rooted in Dubai</h4>
+        <p>Designed for the pace and ambition of the UAE — with an eye on the wider world.</p>
+      </article>
+      <article class="val reveal v-gold" data-delay="3">
+        <span class="k">04</span>
+        <h4>Growth with intention</h4>
+        <p>We help people and businesses grow in ways that feel aligned, sustainable and real.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===================== CTA / CONTACT ===================== -->
+<section class="sec cta" id="contact">
+  <div class="cta-mesh" aria-hidden="true">
+    <span class="orb c1" data-speed="0.08"></span>
+    <span class="orb c2" data-speed="0.06"></span>
+    <span class="orb c3" data-speed="0.1"></span>
+  </div>
+  <div class="wrap cta-inner">
+    <p class="eyebrow reveal">Let's talk</p>
+    <h2 class="lines" style="margin-top:22px">
+      <span class="ln"><span>Let's build something</span></span>
+      <span class="ln"><span><em>thoughtful</em> together.</span></span>
+    </h2>
+    <p class="reveal" data-delay="2">Whether it's marketing, wellness, or your digital identity — there's a Musetech brand ready to help you grow.</p>
+    <div class="cta-actions reveal" data-delay="3">
+      <a class="btn solid mag" href="mailto:info@musetechsolutions.com">hello@musetechsolutions.com <span class="arrow">→</span></a>
+      <a class="btn mag" href="#brands">View the brands</a>
+    </div>
+    <p class="loc reveal" data-delay="3"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:conic-gradient(from 0deg,var(--coral),var(--amethyst),var(--azure))"></span> Dubai · United Arab Emirates</p>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="col">
+        <div class="brandmark"><span class="dot"></span> <span>Muse<b>tech</b> Solutions</span></div>
+        <p class="tiny">Blending technology, wellness, and digital identity. Three brands. One vision. Based in Dubai, UAE.</p>
+      </div>
+      <div class="col">
+        <h5>Brands</h5>
+        <a class="fb-muse" href="https://creativemuse.co/" target="_blank" rel="noopener">Creative Muse Marketing</a>
+        <a class="fb-aura" href="#brands">Auralis Crystals</a>
+        <a class="fb-tapp" href="#brands">Tappit</a>
+      </div>
+      <div class="col">
+        <h5>Company</h5>
+        <a href="#vision">Vision</a>
+        <a href="#approach">Approach</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="col">
+        <h5>Connect</h5>
+        <a href="#contact">Email</a>
+        <a href="#brands">Instagram</a>
+        <a href="#brands">LinkedIn</a>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© <span id="year">2026</span> Musetech Solutions. All rights reserved.</span>
+      <span>Technology · Wellness · Digital Identity</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+
+
+</body></html>
