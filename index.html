@@ -952,6 +952,56 @@ html.anim .lines.in .gw { animation: gwPop 0.6s var(--ease-out) both; animation-
   html.anim .bsec.in [data-d="9"] { transition-delay: 0.70s; }
 }
 </style>
+<style id="type-system">
+/* ============================================================
+   POINT 02 — UNIFIED TYPE SYSTEM (site-wide, last in cascade)
+   Display: Cormorant Garamond 300 · italic = emphasis only
+   Body/UI: Satoshi · one shared scale across every section
+   ============================================================ */
+body { font-family: 'Satoshi', system-ui, sans-serif; font-size: 16px; font-weight: 300; line-height: 1.7; }
+
+/* — display family on every heading / display element — */
+.hero h1, .big, .brands-intro h2, .approach h2, .cta h2,
+.bsec-name, .bs-name, .b-name {
+  font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 300;
+}
+
+/* — canonical display scale — */
+.hero h1 { font-size: clamp(56px, 8vw, 104px); line-height: 0.98; letter-spacing: -0.03em; }
+.big, .brands-intro h2, .approach h2, .cta h2 {
+  font-size: clamp(34px, 5vw, 60px); line-height: 1.05; letter-spacing: -0.025em;
+}
+.bsec-name, .bs-name, .b-name { font-size: clamp(46px, 6.2vw, 88px); line-height: 0.98; letter-spacing: -0.03em; }
+
+/* — sub / lead paragraphs (exclude eyebrows/labels that are also <p>) — */
+.hero-sub, .manifesto .lead,
+.cta p:not(.eyebrow):not(.loc),
+.approach p:not(.eyebrow),
+.brands-intro p:not(.eyebrow),
+.bsec-desc, .bs-desc, .b-desc { font-size: clamp(17px, 2vw, 21px); line-height: 1.6; font-weight: 300; text-transform: none; letter-spacing: normal; }
+
+/* — body copy (descriptors / values) — */
+.pcard p, .val p, .stat .l { font-family: 'Satoshi', sans-serif; font-size: 16px; line-height: 1.7; font-weight: 300; }
+
+/* — eyebrows / labels (p.eyebrow raises specificity to beat section `.sec p` rules) — */
+.eyebrow, p.eyebrow, .pick-label, .cta .loc, .foot .col h5,
+.pcard .num, .val .k, .bsec-index, .bs-index, .b-index {
+  font-family: 'Satoshi', sans-serif; font-size: 11px; font-weight: 600;
+  letter-spacing: 0.26em; text-transform: uppercase; line-height: 1.4;
+}
+
+/* — chips / tags — */
+.chip { font-family: 'Satoshi', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.02em; }
+
+/* — nav links — */
+.nav-links a:not(.btn) {
+  font-family: 'Satoshi', sans-serif; font-size: 12px; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+
+/* — italic Cormorant reserved for emphasis words inside display only — */
+.big em, .cta h2 em, .bsec-tag, .bs-tag, .b-tag { font-family: 'Cormorant Garamond', serif; font-style: italic; }
+</style>
 <script>document.documentElement.classList.add('anim');</script>
 </head>
 <body>
@@ -1160,7 +1210,7 @@ html.anim .lines.in .gw { animation: gwPop 0.6s var(--ease-out) both; animation-
 <section class="sec merged" id="approach" data-screen-label="Standard of craft">
   <div class="wrap">
     <p class="eyebrow reveal">One ecosystem</p>
-    <h2 class="big lines" style="margin-top:24px;font-size:clamp(28px,4.4vw,60px)">
+    <h2 class="big lines" style="margin-top:24px">
       <span class="ln"><span>Independent brands.</span></span>
       <span class="ln"><span>A shared standard of <em>craft</em>.</span></span>
     </h2>
