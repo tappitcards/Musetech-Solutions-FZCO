@@ -872,12 +872,24 @@ html.anim .lines.in .gw { animation: gwPop 0.6s var(--ease-out) both; animation-
   position: relative; min-height: 100svh; display: flex; align-items: center;
   padding-block: clamp(80px, 12vh, 140px); overflow: hidden; isolation: isolate;
 }
+/* Creative Muse = WARM GOLD WORLD — lifted to balance the three environments.
+   Gold is luminous, so lower alpha than navy/green reads as equal presence.
+   Glow sits right (behind the brandmark tile); copy on the left stays clean. */
 .bsec.coral    { --bc: var(--coral);    --bc2: var(--coral-2);
-  background: linear-gradient(160deg, rgba(201,169,76,0.07) 0%, transparent 55%), radial-gradient(ellipse at 80% 50%, rgba(201,169,76,0.10), transparent 60%); }
+  background:
+    linear-gradient(120deg, rgba(201,169,76,0.05) 0%, rgba(201,169,76,0.10) 100%),
+    radial-gradient(72% 88% at 78% 42%, rgba(201,169,76,0.18), transparent 60%),
+    radial-gradient(ellipse at 20% 62%, rgba(201,169,76,0.07), transparent 58%); }
 .bsec.azure    { --bc: var(--azure);    --bc2: var(--azure-2);
   background: linear-gradient(160deg, rgba(45,51,80,0.28) 0%, transparent 55%), radial-gradient(ellipse at 20% 50%, rgba(241,191,79,0.07), transparent 60%); }
+/* Auralis = GREEN WORLD — matched to Tappit's environmental weight, in forest green.
+   Copy is on the LEFT (section not flipped), so the strong bloom sits left. */
 .bsec.amethyst { --bc: var(--amethyst); --bc2: var(--amethyst-2);
-  background: linear-gradient(160deg, rgba(41,93,44,0.10) 0%, transparent 55%), radial-gradient(ellipse at 70% 50%, rgba(41,93,44,0.14), transparent 60%); }
+  background:
+    linear-gradient(120deg, rgba(41,93,44,0.36) 0%, rgba(41,93,44,0.16) 100%),
+    radial-gradient(74% 90% at 24% 46%, rgba(41,93,44,0.70), transparent 64%),
+    radial-gradient(ellipse at 84% 58%, rgba(41,93,44,0.30), transparent 60%),
+    radial-gradient(ellipse at 18% 40%, rgba(114,184,108,0.06), transparent 52%); }
 
 .bsec-row { display: grid; grid-template-columns: 1.04fr 1fr; gap: clamp(36px, 6vw, 90px); align-items: center; width: 100%; position: relative; }
 .bsec-row.flip { grid-template-columns: 1fr 1.04fr; }
@@ -1011,14 +1023,21 @@ body { font-family: 'Satoshi', system-ui, sans-serif; font-size: 16px; font-weig
 /* (1) Tappit title leads with gold on a strengthened NAVY ground,
    so it reads navy-led + gold — distinct from Creative Muse's
    gold-on-near-black. No neon / cyan introduced. */
+/* Tappit = COOL NAVY WORLD. The identity lives in the panel, not the title.
+   Deep, present navy wash across the whole section + a strong navy bloom
+   behind the copy, so the atmosphere reads distinctly cool vs Creative
+   Muse's warm-gold panel. */
 .bsec.azure {
   background:
-    radial-gradient(60% 75% at 78% 46%, rgba(45,51,80,0.62), transparent 62%),
-    linear-gradient(115deg, transparent 26%, rgba(45,51,80,0.40) 100%),
-    radial-gradient(ellipse at 80% 50%, rgba(241,191,79,0.06), transparent 55%);
+    linear-gradient(120deg, rgba(45,51,80,0.36) 0%, rgba(45,51,80,0.60) 100%),
+    radial-gradient(74% 90% at 76% 46%, rgba(45,51,80,0.82), transparent 64%),
+    radial-gradient(ellipse at 16% 62%, rgba(45,51,80,0.42), transparent 60%),
+    radial-gradient(ellipse at 82% 36%, rgba(241,191,79,0.05), transparent 50%);
 }
-.bsec.azure .bsec-name { color: var(--tappit-on); }
-.bsec.azure .bsec-name .accent { color: var(--tappit-on); }
+/* title is warm off-white — single solid weight, like the other brand titles structurally */
+.bsec.azure .bsec-name, .bsec.azure .bsec-name .accent { color: var(--fg); }
+/* gold + blue survive only as small accents */
+.bsec.azure .bcta:hover { border-color: color-mix(in srgb, var(--tappit-blu) 62%, var(--line-2)); color: var(--fg); }
 
 /* (2) media fill — works for <img> now and a <video> drop-in later,
    one shared editorial grade. */
