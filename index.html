@@ -205,8 +205,8 @@ a { color: inherit; text-decoration: none; }
 .btn .arrow { transition: transform 0.4s var(--ease); }
 .btn:hover { background: color-mix(in srgb, var(--ghost) 16%, transparent); color: var(--fg); border-color: color-mix(in srgb, var(--ghost) 26%, var(--line-2)); }
 .btn:hover .arrow { transform: translateX(4px); }
-.btn.solid { background: linear-gradient(135deg, #8B5CF6, #F1BF4F); color: #050814; border-color: transparent; font-weight: 600; }
-.btn.solid:hover { background: linear-gradient(135deg, #9d72f7, #f5cb6b); border-color: transparent; color: #050814; }
+.btn.solid { background: transparent; border: 1px solid color-mix(in srgb, var(--tappit-on) 42%, transparent); color: var(--fg); font-weight: 600; }
+.btn.solid:hover { background: color-mix(in srgb, var(--tappit-on) 12%, transparent); border-color: color-mix(in srgb, var(--tappit-on) 62%, var(--line-2)); color: var(--fg); }
 .nav .btn { padding: 10px 20px; }
 .nav-links .btn { background: transparent; border-color: rgba(241,191,79,0.40); color: var(--gold); }
 .nav-links .btn:hover { background: rgba(241,191,79,0.10); border-color: rgba(241,191,79,0.62); color: var(--gold); }
@@ -1001,6 +1001,39 @@ body { font-family: 'Satoshi', system-ui, sans-serif; font-size: 16px; font-weig
 
 /* — italic Cormorant reserved for emphasis words inside display only — */
 .big em, .cta h2 em, .bsec-tag, .bs-tag, .b-tag { font-family: 'Cormorant Garamond', serif; font-style: italic; }
+
+/* ============================================================
+   REFINEMENTS — Tappit navy-led title + gradeable media tiles
+   ============================================================ */
+/* (1) Tappit title leads with gold on a strengthened NAVY ground,
+   so it reads navy-led + gold — distinct from Creative Muse's
+   gold-on-near-black. No neon / cyan introduced. */
+.bsec.azure {
+  background:
+    radial-gradient(60% 75% at 78% 46%, rgba(45,51,80,0.62), transparent 62%),
+    linear-gradient(115deg, transparent 26%, rgba(45,51,80,0.40) 100%),
+    radial-gradient(ellipse at 80% 50%, rgba(241,191,79,0.06), transparent 55%);
+}
+.bsec.azure .bsec-name { color: var(--tappit-on); }
+.bsec.azure .bsec-name .accent { color: var(--tappit-on); }
+
+/* (2) media fill — works for <img> now and a <video> drop-in later,
+   one shared editorial grade. */
+.bsec-fill {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; display: block;
+}
+img.bsec-fill, video.bsec-fill { filter: contrast(1.05) saturate(0.8) brightness(0.92); }
+/* designed branded tile (Creative Muse — no live still) */
+.bsec-tile {
+  background: radial-gradient(120% 120% at 32% 22%, color-mix(in srgb, var(--muse) 44%, #0b0b0b), #0a0a0a 72%);
+  display: grid; place-items: center;
+}
+.bsec-tile::after {
+  content: "M"; font-family: 'Cormorant Garamond', serif; font-weight: 500;
+  font-size: clamp(140px, 20vw, 240px); line-height: 1;
+  color: color-mix(in srgb, var(--muse-on) 88%, transparent);
+}
 </style>
 <script>document.documentElement.classList.add('anim');</script>
 </head>
@@ -1148,7 +1181,9 @@ body { font-family: 'Satoshi', system-ui, sans-serif; font-size: 16px; font-weig
       <div class="bsec-link a-up" data-d="8"><a class="bcta mag" href="https://creativemuse.co/" target="_blank" rel="noopener">Discover Creative Muse <span class="arrow">→</span></a></div>
     </div>
     <div class="bsec-media">
-      <div class="bsec-img a-img" style="background-image:url(&quot;efdc8c76-2cd4-4865-9521-2e8c24003dfa&quot;)"></div>
+      <!-- Creative Muse has no hot-linkable live still → designed gold-on-black brandmark tile -->
+      <div class="bsec-fill bsec-tile a-img" aria-hidden="true"></div>
+      <!-- video drop-in (no rebuild needed): <video class="bsec-fill" autoplay muted loop playsinline poster="assets/img/muse-poster.jpg"><source src="assets/video/muse_reel.mp4" type="video/mp4"></video> -->
     </div>
     <span class="bsec-badge a-fade" data-d="9"><i></i> creativemuse.ae</span>
   </div>
@@ -1173,7 +1208,8 @@ body { font-family: 'Satoshi', system-ui, sans-serif; font-size: 16px; font-weig
       <div class="bsec-link a-up" data-d="8"><a class="bcta mag" href="#contact">Discover Tappit <span class="arrow">→</span></a></div>
     </div>
     <div class="bsec-media">
-      <div class="bsec-img a-img" style="background-image:url(&quot;a1fb96bc-ccdc-46ac-a294-67753d1901a6&quot;)"></div>
+      <img class="bsec-fill a-img" src="assets/img/tappit-bamboo.webp" alt="Tappit bamboo NFC business card" loading="lazy" decoding="async">
+      <!-- video drop-in (no rebuild needed): <video class="bsec-fill" autoplay muted loop playsinline poster="assets/img/tappit-bamboo.webp"><source src="assets/video/tappit_reel.mp4" type="video/mp4"></video> -->
     </div>
     <span class="bsec-badge a-fade" data-d="9"><i></i> tappit.ae</span>
   </div>
@@ -1198,7 +1234,8 @@ body { font-family: 'Satoshi', system-ui, sans-serif; font-size: 16px; font-weig
       <div class="bsec-link a-up" data-d="8"><a class="bcta mag" href="#contact">Discover Auralis <span class="arrow">→</span></a></div>
     </div>
     <div class="bsec-media">
-      <div class="bsec-img a-img" style="background-image:url(&quot;51ddb972-0f67-4960-860a-f9cf6ec1e74b&quot;)"></div>
+      <img class="bsec-fill a-img" src="assets/img/auralis-1.jpg" alt="Auralis crystal piece" loading="lazy" decoding="async">
+      <!-- video drop-in (no rebuild needed): <video class="bsec-fill" autoplay muted loop playsinline poster="assets/img/auralis-1.jpg"><source src="assets/video/crystal.mp4" type="video/mp4"></video> -->
     </div>
     <span class="bsec-badge a-fade" data-d="9"><i></i> @crystalshopdxb</span>
   </div>
